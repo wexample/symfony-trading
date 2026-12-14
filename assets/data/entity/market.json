@@ -1,0 +1,248 @@
+{
+    "name": "market",
+    "type": "class",
+    "description": "A market a broker lists, as it lists it (symfony-remote-market-broker's\n`ListedMarket`), kept by the catalog (`MarketCatalog`): its symbol is the\nbroker's own — `BTC`, `xyz:GOLD` at Hyperliquid, `BTC-USDT-SWAP` at OKX —,\nwhat an order names. One the broker no longer lists stays, `listed` false:\nwhat was traded on it still leads to it.\nIts assets are words, not currencies: `GOLD` or `AAPL` is no money\n(symfony-money's `Currency`).",
+    "properties": [
+        {
+            "name": "id",
+            "type": "Symfony\\Component\\Uid\\Uuid"
+        },
+        {
+            "name": "broker",
+            "type": "string"
+        },
+        {
+            "name": "symbol",
+            "type": "string"
+        },
+        {
+            "name": "baseAsset",
+            "type": "string"
+        },
+        {
+            "name": "quoteAsset",
+            "type": "string"
+        },
+        {
+            "name": "kind",
+            "type": "MarketKind"
+        },
+        {
+            "name": "minNotional",
+            "type": "string",
+            "nullable": true,
+            "default": null
+        },
+        {
+            "name": "maxLeverage",
+            "type": "int",
+            "nullable": true,
+            "default": null
+        },
+        {
+            "name": "listed",
+            "type": "bool",
+            "default": true
+        },
+        {
+            "name": "dateUpdated",
+            "type": "DateTimeImmutable"
+        }
+    ],
+    "methods": [
+        {
+            "type": "method",
+            "name": "buildEntityPath",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "className"
+                }
+            ],
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getEntityKeyName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getEntityShortName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getId",
+            "return": {
+                "type": "Symfony\\Component\\Uid\\Uuid"
+            }
+        },
+        {
+            "type": "method",
+            "name": "setId",
+            "parameters": [
+                {
+                    "type": "Symfony\\Component\\Uid\\Uuid",
+                    "name": "id"
+                }
+            ],
+            "return": {
+                "type": "void"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getTableizedName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getCamelName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "__construct",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "broker"
+                },
+                {
+                    "type": "string",
+                    "name": "symbol"
+                }
+            ]
+        },
+        {
+            "type": "method",
+            "name": "list",
+            "description": "As its broker lists it now.",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "baseAsset"
+                },
+                {
+                    "type": "string",
+                    "name": "quoteAsset"
+                },
+                {
+                    "type": "MarketKind",
+                    "name": "kind"
+                },
+                {
+                    "type": "string",
+                    "name": "minNotional"
+                },
+                {
+                    "type": "float",
+                    "name": "maxLeverage"
+                }
+            ],
+            "return": {
+                "type": "void"
+            }
+        },
+        {
+            "type": "method",
+            "name": "delist",
+            "description": "No longer listed at its broker.",
+            "return": {
+                "type": "void"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getBroker",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getSymbol",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getBaseAsset",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getQuoteAsset",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getKind",
+            "return": {
+                "type": "MarketKind"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getMinNotional",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getMaxLeverage",
+            "return": {
+                "type": "int"
+            }
+        },
+        {
+            "type": "method",
+            "name": "isListed",
+            "return": {
+                "type": "bool"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getDateUpdated",
+            "return": {
+                "type": "DateTimeImmutable"
+            }
+        },
+        {
+            "type": "method",
+            "name": "keyOf",
+            "description": "The key a market is found by from what names it — an order, a position: its broker and symbol.",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "broker"
+                },
+                {
+                    "type": "string",
+                    "name": "symbol"
+                }
+            ],
+            "return": {
+                "type": "string"
+            }
+        }
+    ]
+}

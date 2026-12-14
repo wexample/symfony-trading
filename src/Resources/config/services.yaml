@@ -15,6 +15,12 @@ services:
     Wexample\SymfonyTrading\Service\:
         resource: '../../Service/*'
 
+    Wexample\SymfonyTrading\Repository\:
+        resource: '../../Repository/*'
+
+    Wexample\SymfonyTrading\Command\:
+        resource: '../../Command/*'
+
     Wexample\SymfonyTrading\Service\MarketChartProviderRegistry:
         arguments:
             $providers: !tagged_locator { tag: wexample_symfony_trading.market_chart_provider, default_index_method: getChartName }

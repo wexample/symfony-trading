@@ -1,6 +1,6 @@
 ## What this package holds
 
-The data side of the market charts: a market chart is three lists of entities with no table — its `Candle`s, its `TradeMarker`s and its `TimeSeriesPoint`s —, each served by its own list endpoint. Drawing them is `symfony-trading-ds`.
+The data side of trading: the markets of the brokers (`Market`, kept by `MarketCatalog`), and the market charts: a market chart is three lists of entities with no table — its `Candle`s, its `TradeMarker`s and its `TimeSeriesPoint`s —, each served by its own list endpoint. Drawing them is `symfony-trading-ds`.
 
 As `ChartPoint` in `symfony-charts`, these entities are computed when asked for, from whatever the application stores (`symfony-api`, `usage/non-persisted-entities`), and travel the road every list travels: normalizer, dto, generated `.ts` entity and repository, which the market chart reads.
 
@@ -35,6 +35,12 @@ final readonly class TrialMarketChartProvider implements MarketChartProviderInte
 ```
 
 `GET /_api/candle/list?chart=trial-market&scope=<id>`, `/_api/trade-marker/list` and `/_api/time-series-point/list` then answer with the standard entity collection. An unknown chart name is a 404. The query holds `chart`, `scope` — what the chart is about, by its id, which the provider checks as it checks any access —, `timeframe` — the width of the candles, for a chart offering several — and `from` / `to` (ISO dates, `to` excluded) for a provider that serves a period.
+
+## The markets of the brokers
+
+`Market` is a market a broker lists, kept in a table (`market`) as it lists it — its symbol the broker's own (`BTC`, `xyz:GOLD`, `BTC-USDT-SWAP`), its assets as words (`GOLD` is no currency: none of symfony-money's `Currency`), its kind (`MarketKind` of `symfony-remote-market-broker`), its smallest order, its highest leverage; one the broker drops stays, `listed` false. `MarketCatalog::sync()` reads them from every broker the application names — `MarketCatalogSourceInterface::getCatalogBrokers()`, a client by broker, the application's to implement from the accounts it holds — whose client reads its markets (`MarketListReaderInterface`); a broker out of reach is said and passed. `trading:market:sync` runs it; the application schedules it. `MarketRepository::byKeys()` finds the markets a list of positions or orders names, by `Market::keyOf(broker, symbol)`.
+
+`GET /_api/market/list` serves them to a table: `page`, `length`, `search` (a word of the symbol or of either asset), `sort` (`symbol`, `broker`, `kind`, `baseAsset`, `quoteAsset`, `maxLeverage`, `listed`, `dateUpdated`), and the filters `broker`, `kind`, `listed` (`1`, `0`), several values joined by commas. Signed-in users only. `symfony-trading-ds`'s `market-table` reads it.
 
 ## Many bars
 
