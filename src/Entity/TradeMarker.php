@@ -10,7 +10,9 @@ use Wexample\SymfonyTrading\Enum\TradeSide;
 /**
  * An order filled, marked on the candle it filled on: a buy below it, a sell
  * above it. The one closing a trade says what the trade made (`pnl`), which
- * colours it — a gain or a loss.
+ * colours it — a gain or a loss. The two orders of one trade share its name
+ * (`trade`): the chart draws the trade between them, from the one to the
+ * other.
  *
  * An entity without an ORM mapping, as `Candle`: computed when asked for.
  */
@@ -37,6 +39,9 @@ class TradeMarker extends AbstractEntity
 
     /** Written beside the marker, already worded; none when null. */
     protected ?string $label = null;
+
+    /** The trade it opens or closes, by a name its provider gives it, shared by the trade's two orders; null for an order standing alone. */
+    protected ?string $trade = null;
 
     public function __construct(
         string $chart,
@@ -103,6 +108,18 @@ class TradeMarker extends AbstractEntity
     public function setLabel(?string $label): self
     {
         $this->label = $label;
+
+        return $this;
+    }
+
+    public function getTrade(): ?string
+    {
+        return $this->trade;
+    }
+
+    public function setTrade(?string $trade): self
+    {
+        $this->trade = $trade;
 
         return $this;
     }

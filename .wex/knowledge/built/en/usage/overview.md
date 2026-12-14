@@ -9,7 +9,7 @@ As `ChartPoint` in `symfony-charts`, these entities are computed when asked for,
 | Entity | Fields | Drawn as |
 |---|---|---|
 | `Candle` | `time` (seconds, UTC: when the bar opened), `open`, `high`, `low`, `close`, `volume` | the candles |
-| `TradeMarker` | `time`, `side` (`buy`, `sell` — `TradeSide`), `price`, `pnl`, `label` | an arrow below a buy, above a sell; one closing a trade carries its `pnl`, which colours it |
+| `TradeMarker` | `time`, `side` (`buy`, `sell` — `TradeSide`), `price`, `pnl`, `label`, `trade` | an annotation on its candle; one closing a trade carries its `pnl`, which colours it; the two orders of one trade share its `trade`, and the trade is drawn between them — a ground from the entry to the exit, in the colour of what it made |
 | `TimeSeriesPoint` | `series`, `seriesLabel`, `time`, `value`, `pane`, `color` | a line per series: `pane` 0 over the candles (an indicator), 1 and beyond in a pane beneath (an equity) |
 
 Each id is `Uuid::v5` of what the entity stands for — the chart and the time, plus the side and the price for a marker, plus the series for a point: the same entity asked twice is the same, reconciled in place by the front.

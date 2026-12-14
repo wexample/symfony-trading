@@ -21,6 +21,8 @@ class PublicTradeMarkerDto extends AbstractEntityDto
 
     public ?string $label;
 
+    public ?string $trade;
+
     /**
      * @param TradeMarker $entity
      */
@@ -34,6 +36,7 @@ class PublicTradeMarkerDto extends AbstractEntityDto
         $dto->price = $entity->getPrice();
         $dto->pnl = $entity->getPnl();
         $dto->label = $entity->getLabel();
+        $dto->trade = $entity->getTrade();
 
         return $dto;
     }

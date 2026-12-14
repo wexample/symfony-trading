@@ -1,7 +1,7 @@
 items:
   - name: TradeMarker
     type: class
-    description: "An order filled, marked on the candle it filled on: a buy below it, a sell\nabove it. The one closing a trade says what the trade made (`pnl`), which\ncolours it — a gain or a loss.\nAn entity without an ORM mapping, as `Candle`: computed when asked for."
+    description: "An order filled, marked on the candle it filled on: a buy below it, a sell\nabove it. The one closing a trade says what the trade made (`pnl`), which\ncolours it — a gain or a loss. The two orders of one trade share its name\n(`trade`): the chart draws the trade between them, from the one to the\nother.\nAn entity without an ORM mapping, as `Candle`: computed when asked for."
     properties:
       - name: id
         type: Symfony\Component\Uid\Uuid
@@ -18,6 +18,10 @@ items:
         nullable: true
         default: null
       - name: label
+        type: string
+        nullable: true
+        default: null
+      - name: trade
         type: string
         nullable: true
         default: null
@@ -116,5 +120,16 @@ items:
         parameters:
           - type: string
             name: label
+        return:
+          type: self
+      - type: method
+        name: getTrade
+        return:
+          type: string
+      - type: method
+        name: setTrade
+        parameters:
+          - type: string
+            name: trade
         return:
           type: self
