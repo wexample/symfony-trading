@@ -16,7 +16,11 @@ use Wexample\SymfonyTrading\Entity\TradeMarker;
  *
  * The request carries `scope` — what the chart is about, by its id: a
  * backtest, a market —, `timeframe` when the chart lets one choose the width
- * of its candles, and `from` / `to` when it asks for a period.
+ * of its candles, and `from` / `to` when it asks for a period. A chart
+ * scrolled back to its first candle asks for the page before it with `to`
+ * alone, that candle's time (`AbstractMarketChartProvider::before()`): as
+ * many candles as it shows at first, opened before then, and what is marked
+ * and drawn along them — none, once there is no older candle.
  * The provider checks the scope as it checks any access, and ignores what
  * it has no use for. `AbstractMarketChartProvider` answers no marker and no
  * series, for a chart of candles alone.
