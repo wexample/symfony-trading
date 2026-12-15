@@ -59,13 +59,19 @@ class TradeMarker extends AbstractEntity
         $this->setId(self::idFor($chart, $time, $side, $price));
     }
 
+    /**
+     * Its identity: the chart, the time, the side and the price — and the
+     * trade it belongs to when it has one, two trades opened or closed at the
+     * same moment and price being two markers.
+     */
     public static function idFor(
         string $chart,
         int $time,
         TradeSide $side,
         float $price,
+        ?string $trade = null,
     ): Uuid {
-        return Uuid::v5(Uuid::fromString(self::ID_NAMESPACE), $chart."\0".$time."\0".$side->value."\0".$price);
+        return Uuid::v5(Uuid::fromString(self::ID_NAMESPACE), $chart."\0".$time."\0".$side->value."\0".$price.(null === $trade ? '' : "\0".$trade));
     }
 
     public function getChart(): string
@@ -120,6 +126,7 @@ class TradeMarker extends AbstractEntity
     public function setTrade(?string $trade): self
     {
         $this->trade = $trade;
+        $this->setId(self::idFor($this->chart, $this->time, TradeSide::from($this->side), $this->price, $trade));
 
         return $this;
     }
