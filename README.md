@@ -1,6 +1,6 @@
 # symfony-trading
 
-Version: 5.0.2
+Version: 6.0.0
 
 Trading for Symfony: candles, trade markers and time series as entities, served by list endpoints
 
