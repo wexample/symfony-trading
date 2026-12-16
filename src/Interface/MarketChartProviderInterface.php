@@ -4,6 +4,7 @@ namespace Wexample\SymfonyTrading\Interface;
 
 use Symfony\Component\HttpFoundation\Request;
 use Wexample\SymfonyTrading\Entity\Candle;
+use Wexample\SymfonyTrading\Entity\ChartSegment;
 use Wexample\SymfonyTrading\Entity\ChartZone;
 use Wexample\SymfonyTrading\Entity\TimeSeriesPoint;
 use Wexample\SymfonyTrading\Entity\TradeMarker;
@@ -12,9 +13,9 @@ use Wexample\SymfonyTrading\Entity\TradeMarker;
  * What an application implements to serve a market chart: a name, and for a
  * request its layers — the candles of a market, the trades marked on them,
  * the series drawn along (an equity, an indicator), the zones drawn over
- * them (a gap, a block). Autoconfigured: implementing it is enough for
+ * them (a gap, a block), the segments (a trend line). Autoconfigured: implementing it is enough for
  * `GET /_api/candle/list?chart=<name>`, and its siblings `trade-marker`,
- * `time-series-point` and `chart-zone`, to answer.
+ * `time-series-point`, `chart-zone` and `chart-segment`, to answer.
  *
  * The request carries `scope` — what the chart is about, by its id: a
  * backtest, a market —, `timeframe` when the chart lets one choose the width
@@ -23,13 +24,13 @@ use Wexample\SymfonyTrading\Entity\TradeMarker;
  * alone, that candle's time (`AbstractMarketChartProvider::before()`): as
  * many candles as it shows at first, opened before then, and what is marked
  * and drawn along them — none, once there is no older candle.
- * Its series and its zones are asked with the indicators the reader added
+ * Its series, its zones and its segments are asked with the indicators the reader added
  * to the chart (`indicators`, `AbstractMarketChartProvider::indicators()`):
  * a provider computing indicators draws them along its own series, or over
- * the candles as zones.
+ * the candles as zones and segments.
  * The provider checks the scope as it checks any access, and ignores what
  * it has no use for. `AbstractMarketChartProvider` answers no marker, no
- * series and no zone, for a chart of candles alone.
+ * series, no zone and no segment, for a chart of candles alone.
  */
 interface MarketChartProviderInterface
 {
@@ -56,4 +57,9 @@ interface MarketChartProviderInterface
      * @return iterable<ChartZone>
      */
     public function getChartZones(Request $request): iterable;
+
+    /**
+     * @return iterable<ChartSegment>
+     */
+    public function getChartSegments(Request $request): iterable;
 }

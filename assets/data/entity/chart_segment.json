@@ -1,0 +1,255 @@
+{
+    "name": "chart_segment",
+    "type": "class",
+    "description": "A straight line drawn over a market's candles, from a price at a moment\n(`from`, `start`) to another price at another (`to`, `end`): a trend\nline under the lows, or above the highs. Segments of one kind share\ntheir `series`, which the chart keeps them by; `label` written at its\nend.\nAn entity without an ORM mapping, as `Candle`: computed when asked for.",
+    "properties": [
+        {
+            "name": "id",
+            "type": "Symfony\\Component\\Uid\\Uuid"
+        },
+        {
+            "name": "chart",
+            "type": "string"
+        },
+        {
+            "name": "series",
+            "type": "string"
+        },
+        {
+            "name": "from",
+            "type": "int"
+        },
+        {
+            "name": "to",
+            "type": "int"
+        },
+        {
+            "name": "start",
+            "type": "float"
+        },
+        {
+            "name": "end",
+            "type": "float"
+        },
+        {
+            "name": "label",
+            "type": "string",
+            "nullable": true,
+            "default": null
+        },
+        {
+            "name": "color",
+            "type": "string",
+            "nullable": true,
+            "default": null
+        }
+    ],
+    "methods": [
+        {
+            "type": "method",
+            "name": "buildEntityPath",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "className"
+                }
+            ],
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getEntityKeyName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getEntityShortName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getId",
+            "return": {
+                "type": "Symfony\\Component\\Uid\\Uuid"
+            }
+        },
+        {
+            "type": "method",
+            "name": "setId",
+            "parameters": [
+                {
+                    "type": "Symfony\\Component\\Uid\\Uuid",
+                    "name": "id"
+                }
+            ],
+            "return": {
+                "type": "void"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getTableizedName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getCamelName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "__construct",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "chart"
+                },
+                {
+                    "type": "string",
+                    "name": "series"
+                },
+                {
+                    "type": "int",
+                    "name": "from"
+                },
+                {
+                    "type": "float",
+                    "name": "start"
+                },
+                {
+                    "type": "int",
+                    "name": "to"
+                },
+                {
+                    "type": "float",
+                    "name": "end"
+                }
+            ]
+        },
+        {
+            "type": "method",
+            "name": "idFor",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "chart"
+                },
+                {
+                    "type": "string",
+                    "name": "series"
+                },
+                {
+                    "type": "int",
+                    "name": "from"
+                },
+                {
+                    "type": "float",
+                    "name": "start"
+                },
+                {
+                    "type": "int",
+                    "name": "to"
+                },
+                {
+                    "type": "float",
+                    "name": "end"
+                }
+            ],
+            "return": {
+                "type": "Uuid"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getChart",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getSeries",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getFrom",
+            "return": {
+                "type": "int"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getTo",
+            "return": {
+                "type": "int"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getStart",
+            "return": {
+                "type": "float"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getEnd",
+            "return": {
+                "type": "float"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getLabel",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "setLabel",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "label"
+                }
+            ],
+            "return": {
+                "type": "self"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getColor",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "setColor",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "color"
+                }
+            ],
+            "return": {
+                "type": "self"
+            }
+        }
+    ]
+}
