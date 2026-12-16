@@ -6,7 +6,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Wexample\SymfonyTrading\Api\Controller\AbstractMarketChartController;
 use Wexample\SymfonyTrading\Interface\MarketChartProviderInterface;
 
-/** A market chart of candles alone: no trade marked, no series drawn along. */
+/** A market chart of candles alone: no trade marked, no series drawn along, no zone over them. */
 abstract class AbstractMarketChartProvider implements MarketChartProviderInterface
 {
     public function getTradeMarkers(Request $request): iterable
@@ -15,6 +15,11 @@ abstract class AbstractMarketChartProvider implements MarketChartProviderInterfa
     }
 
     public function getTimeSeriesPoints(Request $request): iterable
+    {
+        return [];
+    }
+
+    public function getChartZones(Request $request): iterable
     {
         return [];
     }
