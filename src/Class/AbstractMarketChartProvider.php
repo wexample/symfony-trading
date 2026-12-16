@@ -53,7 +53,8 @@ abstract class AbstractMarketChartProvider implements MarketChartProviderInterfa
      * one they placed (`id`, theirs), of a kind the application offers
      * (`type`), set as they set it (`parameters`) — what its series are drawn
      * of, the provider checking each setting as it reads it. None when the
-     * chart asks for none, or asks in a shape it cannot read.
+     * chart asks for none, or asks in a shape it cannot read; one the reader
+     * hid for a while (`hidden`), left out.
      *
      * @return list<array{id: string, type: string, parameters: array<string, mixed>}>
      */
@@ -66,7 +67,7 @@ abstract class AbstractMarketChartProvider implements MarketChartProviderInterfa
 
         $indicators = [];
         foreach ($asked as $one) {
-            if (is_array($one) && is_string($one['id'] ?? null) && is_string($one['type'] ?? null)) {
+            if (is_array($one) && is_string($one['id'] ?? null) && is_string($one['type'] ?? null) && true !== ($one['hidden'] ?? false)) {
                 $indicators[] = ['id' => $one['id'], 'type' => $one['type'], 'parameters' => is_array($one['parameters'] ?? null) ? $one['parameters'] : []];
             }
         }
