@@ -37,4 +37,30 @@ abstract class AbstractMarketChartProvider implements MarketChartProviderInterfa
             return null;
         }
     }
+
+    /**
+     * The indicators the reader added to the chart (`indicators`, JSON): each
+     * one they placed (`id`, theirs), of a kind the application offers
+     * (`type`), set as they set it (`parameters`) — what its series are drawn
+     * of, the provider checking each setting as it reads it. None when the
+     * chart asks for none, or asks in a shape it cannot read.
+     *
+     * @return list<array{id: string, type: string, parameters: array<string, mixed>}>
+     */
+    protected static function indicators(Request $request): array
+    {
+        $asked = json_decode((string) $request->query->get(AbstractMarketChartController::QUERY_OPTION_INDICATORS, ''), true);
+        if (! is_array($asked)) {
+            return [];
+        }
+
+        $indicators = [];
+        foreach ($asked as $one) {
+            if (is_array($one) && is_string($one['id'] ?? null) && is_string($one['type'] ?? null)) {
+                $indicators[] = ['id' => $one['id'], 'type' => $one['type'], 'parameters' => is_array($one['parameters'] ?? null) ? $one['parameters'] : []];
+            }
+        }
+
+        return $indicators;
+    }
 }

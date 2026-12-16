@@ -14,7 +14,8 @@ use Wexample\SymfonyTrading\Service\MarketChartProviderRegistry;
  * calls without being told where it is. Which chart is the `chart` option;
  * `scope` what it is about, by its id; `timeframe` the width of its candles
  * (`1h`, `1d`), for a chart that offers several; `from` and `to` (ISO dates,
- * `to` excluded) a period. The provider reads them from the request, checks the
+ * `to` excluded) a period; `indicators`, for its series, the indicators the
+ * reader added to it (`AbstractMarketChartProvider::indicators()`). The provider reads them from the request, checks the
  * scope as it checks any access, and ignores what it has no use for.
  */
 abstract class AbstractMarketChartController extends AbstractApiController
@@ -30,6 +31,8 @@ abstract class AbstractMarketChartController extends AbstractApiController
     final public const string QUERY_OPTION_FROM = 'from';
 
     final public const string QUERY_OPTION_TO = 'to';
+
+    final public const string QUERY_OPTION_INDICATORS = 'indicators';
 
     protected static function provider(
         Request $request,

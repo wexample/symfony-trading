@@ -21,6 +21,9 @@ use Wexample\SymfonyTrading\Entity\TradeMarker;
  * alone, that candle's time (`AbstractMarketChartProvider::before()`): as
  * many candles as it shows at first, opened before then, and what is marked
  * and drawn along them — none, once there is no older candle.
+ * Its series are asked with the indicators the reader added to the chart
+ * (`indicators`, `AbstractMarketChartProvider::indicators()`): a provider
+ * computing indicators draws them along its own series.
  * The provider checks the scope as it checks any access, and ignores what
  * it has no use for. `AbstractMarketChartProvider` answers no marker and no
  * series, for a chart of candles alone.
