@@ -43,6 +43,9 @@ class ChartZone extends AbstractEntity
     /** A category of the design system palette: `mint`, `plum`…; the accent when null. */
     protected ?string $color = null;
 
+    /** How solid its ground is, from 0 to 1 — a zone that matters more, darker —; the chart's own when null. */
+    protected ?float $opacity = null;
+
     public function __construct(
         string $chart,
         string $series,
@@ -128,6 +131,18 @@ class ChartZone extends AbstractEntity
     public function setColor(?string $color): self
     {
         $this->color = $color;
+
+        return $this;
+    }
+
+    public function getOpacity(): ?float
+    {
+        return $this->opacity;
+    }
+
+    public function setOpacity(?float $opacity): self
+    {
+        $this->opacity = null === $opacity ? null : max(0.0, min(1.0, $opacity));
 
         return $this;
     }

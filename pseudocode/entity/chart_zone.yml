@@ -27,6 +27,10 @@ items:
         type: string
         nullable: true
         default: null
+      - name: opacity
+        type: float
+        nullable: true
+        default: null
     methods:
       - type: method
         name: buildEntityPath
@@ -141,5 +145,16 @@ items:
         parameters:
           - type: string
             name: color
+        return:
+          type: self
+      - type: method
+        name: getOpacity
+        return:
+          type: float
+      - type: method
+        name: setOpacity
+        parameters:
+          - type: float
+            name: opacity
         return:
           type: self

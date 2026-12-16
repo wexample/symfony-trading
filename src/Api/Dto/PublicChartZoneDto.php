@@ -25,6 +25,8 @@ class PublicChartZoneDto extends AbstractEntityDto
 
     public ?string $color;
 
+    public ?float $opacity;
+
     /**
      * @param ChartZone $entity
      */
@@ -40,6 +42,7 @@ class PublicChartZoneDto extends AbstractEntityDto
         $dto->high = $entity->getHigh();
         $dto->label = $entity->getLabel();
         $dto->color = $entity->getColor();
+        $dto->opacity = $entity->getOpacity();
 
         return $dto;
     }
