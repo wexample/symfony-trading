@@ -50,6 +50,11 @@
             "type": "float",
             "nullable": true,
             "default": null
+        },
+        {
+            "name": "band",
+            "type": "bool",
+            "default": false
         }
     ],
     "methods": [

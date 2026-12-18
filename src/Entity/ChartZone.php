@@ -12,6 +12,9 @@ use Wexample\SymfonyHelpers\Entity\AbstractEntity;
  * candle while it stands, none given —: a gap the price left, a block it
  * turned from, the wick of a sweep. Zones of one kind share their
  * `series`, which the chart keeps them by; `label` written in its corner.
+ * A stretch of time rather than of prices — a day, a session — is a band
+ * (`band`): drawn the whole height of the prices, whatever they are, its two
+ * prices then telling it from another only.
  *
  * An entity without an ORM mapping, as `Candle`: computed when asked for.
  */
@@ -45,6 +48,9 @@ class ChartZone extends AbstractEntity
 
     /** How solid its ground is, from 0 to 1 — a zone that matters more, darker —; the chart's own when null. */
     protected ?float $opacity = null;
+
+    /** Drawn the whole height of the prices, its two prices aside: a stretch of time. */
+    protected bool $band = false;
 
     public function __construct(
         string $chart,
@@ -143,6 +149,18 @@ class ChartZone extends AbstractEntity
     public function setOpacity(?float $opacity): self
     {
         $this->opacity = null === $opacity ? null : max(0.0, min(1.0, $opacity));
+
+        return $this;
+    }
+
+    public function isBand(): bool
+    {
+        return $this->band;
+    }
+
+    public function setBand(bool $band): self
+    {
+        $this->band = $band;
 
         return $this;
     }

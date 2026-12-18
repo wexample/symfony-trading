@@ -31,6 +31,9 @@ items:
         type: float
         nullable: true
         default: null
+      - name: band
+        type: bool
+        default: false
     methods:
       - type: method
         name: buildEntityPath
@@ -156,5 +159,16 @@ items:
         parameters:
           - type: float
             name: opacity
+        return:
+          type: self
+      - type: method
+        name: isBand
+        return:
+          type: bool
+      - type: method
+        name: setBand
+        parameters:
+          - type: bool
+            name: band
         return:
           type: self
