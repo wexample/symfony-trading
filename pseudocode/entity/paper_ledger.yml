@@ -1,0 +1,66 @@
+items:
+  - name: PaperLedger
+    type: class
+    description: "What a simulated account holds, kept from one start of its engine to the\nnext: its cash, its positions, its resting orders, its fills — the state of\na paper broker, as plain data. Written by the account's engine alone; an\napplication reads the account through the journal, not here.\nExported with its table and columns (assets/data/entity/paper_ledger.json):\nwexample-trading writes it through the entity it generates from it."
+    properties:
+      - name: id
+        type: Symfony\Component\Uid\Uuid
+      - name: account
+        type: string
+      - name: state
+        type: array
+        description: mixed>
+        default: {  }
+      - name: dateUpdated
+        type: DateTimeImmutable
+    methods:
+      - type: method
+        name: __construct
+      - type: method
+        name: buildEntityPath
+        parameters:
+          - type: string
+            name: className
+        return:
+          type: string
+      - type: method
+        name: getEntityKeyName
+        return:
+          type: string
+      - type: method
+        name: getEntityShortName
+        return:
+          type: string
+      - type: method
+        name: getId
+        return:
+          type: Symfony\Component\Uid\Uuid
+      - type: method
+        name: setId
+        parameters:
+          - type: Symfony\Component\Uid\Uuid
+            name: id
+        return:
+          type: void
+      - type: method
+        name: getTableizedName
+        return:
+          type: string
+      - type: method
+        name: getCamelName
+        return:
+          type: string
+      - type: method
+        name: getAccount
+        return:
+          type: string
+      - type: method
+        name: getState
+        description: ''
+        return:
+          type: array
+          description: mixed>
+      - type: method
+        name: getDateUpdated
+        return:
+          type: DateTimeImmutable

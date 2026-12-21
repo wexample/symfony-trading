@@ -10,12 +10,14 @@ use Wexample\Pseudocode\Parser\ParserContext;
 use Wexample\Pseudocode\Resolver\ReflectionInheritanceResolver;
 use Wexample\SymfonyApi\Command\ExportEntitiesCommand;
 use Wexample\SymfonyPseudocode\Generator\SymfonyPseudocodeGenerator;
+use Wexample\SymfonyTrading\Entity\EngineAccount;
 use Wexample\SymfonyTrading\Entity\Fill;
 use Wexample\SymfonyTrading\Entity\Order;
 use Wexample\SymfonyTrading\Entity\OrderIntent;
+use Wexample\SymfonyTrading\Entity\PaperLedger;
 
 /**
- * What the package ships of the journal's entities says what their mapping
+ * What the package ships of the engines' entities says what their mapping
  * says: exported again from the code, the pseudocode and the json — its table
  * and columns with it, what the Python entities are generated from
  * (wexample-trading) — come out as they are shipped. A column changed without
@@ -48,6 +50,8 @@ class EntityExportTest extends KernelTestCase
         yield 'order_intent' => [OrderIntent::class, 'order_intent', 'trading_order_intent'];
         yield 'order' => [Order::class, 'order', 'trading_order'];
         yield 'fill' => [Fill::class, 'fill', 'trading_fill'];
+        yield 'engine_account' => [EngineAccount::class, 'engine_account', 'trading_engine_account'];
+        yield 'paper_ledger' => [PaperLedger::class, 'paper_ledger', 'trading_paper_ledger'];
     }
 
     /**

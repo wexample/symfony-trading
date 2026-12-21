@@ -76,7 +76,24 @@ An `Order` is one order sent to the broker, written before it is sent under a na
 
 `OrderRepository::findOfSubject($lotId)` and `FillRepository::findOfOrder($order)` read what was sent for a lot and what filled it.
 
-The three are exported with their table and columns (`assets/data/entity/order_intent.json`, `order.json`, `fill.json`): the Python entities are generated from them. `tests/Integration/EntityExportTest.php` fails when a mapping changed without exporting again; run it with `WEX_EXPORT_ENTITIES=1` to write the exports in place.
+### Who acts on an account
+
+`EngineAccount` (`trading_engine_account`) says how each account is held (`EngineHold`): `none` — or no row —, no engine, whatever ran the account before still does; `observing`, an engine reads it and says what it sees, acting on nothing; `holding`, an engine is the one acting there. It is the application's to set, and the one switch between the two ways:
+
+```php
+$engineAccounts->hold($account, EngineHold::HOLDING);
+$entityManager->flush();
+
+if ($engineAccounts->isHeld($account)) {
+    $entityManager->persist(OrderIntent::close($account, $lotId));   // the engine acts
+} else {
+    // as before
+}
+```
+
+`PaperLedger` (`trading_paper_ledger`) is where a simulated account's engine keeps what it holds from one start to the next: written by it alone.
+
+The five are exported with their table and columns (`assets/data/entity/order_intent.json`, `order.json`, `fill.json`, `engine_account.json`, `paper_ledger.json`): the Python entities are generated from them. `tests/Integration/EntityExportTest.php` fails when a mapping changed without exporting again; run it with `WEX_EXPORT_ENTITIES=1` to write the exports in place.
 
 ## Front artifacts
 

@@ -7,6 +7,7 @@ use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Uid\Uuid;
 use Wexample\SymfonyTrading\Entity\OrderIntent;
+use Wexample\SymfonyTrading\Enum\EngineHold;
 use Wexample\SymfonyTrading\Enum\OrderIntentAction;
 use Wexample\SymfonyTrading\Enum\OrderIntentStatus;
 use Wexample\SymfonyTrading\Enum\OrderJournalStatus;
@@ -148,5 +149,27 @@ class OrderJournalTest extends KernelTestCase
         $this->assertSame('USDC', $fill->getFeeCurrencyCode());
         $this->assertTrue($fill->isBooked());
         $this->assertNull($this->fills->findOneBy(['externalId' => 'tid-2'])->getOrder());
+    }
+
+    public function testAnAccountIsNotHeldUntilItIsSetSo(): void
+    {
+        $accounts = self::getContainer()->get('test.engine_accounts');
+
+        $this->assertSame(EngineHold::NONE, $accounts->holdOf('account-1'));
+        $this->assertFalse($accounts->isHeld('account-1'));
+
+        $accounts->hold('account-1', EngineHold::OBSERVING);
+        $this->entityManager->flush();
+
+        $this->assertSame(EngineHold::OBSERVING, $accounts->holdOf('account-1'));
+        $this->assertFalse($accounts->isHeld('account-1'));
+
+        $accounts->hold('account-1', EngineHold::HOLDING);
+        $this->entityManager->flush();
+        $this->entityManager->clear();
+
+        $this->assertTrue($accounts->isHeld('account-1'));
+        $this->assertFalse($accounts->isHeld('account-2'));
+        $this->assertCount(1, $accounts->findAll());
     }
 }

@@ -8,3 +8,5 @@ services:
     alias: Wexample\SymfonyTrading\Repository\OrderRepository
   test.fills:
     alias: Wexample\SymfonyTrading\Repository\FillRepository
+  test.engine_accounts:
+    alias: Wexample\SymfonyTrading\Repository\EngineAccountRepository
