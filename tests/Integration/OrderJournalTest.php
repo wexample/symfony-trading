@@ -111,6 +111,7 @@ class OrderJournalTest extends KernelTestCase
             'fee' => '0.02',
             'fee_currency_code' => 'USDC',
             'date_executed' => '2026-12-21 10:00:01',
+            'booked' => 1,
         ]);
         // One by hand at the broker: no order of the journal.
         $connection->insert('trading_fill', [
@@ -124,6 +125,7 @@ class OrderJournalTest extends KernelTestCase
             'fee' => '0',
             'fee_currency_code' => 'USDC',
             'date_executed' => '2026-12-21 11:00:00',
+            'booked' => 0,
         ]);
         $this->entityManager->clear();
 
@@ -144,6 +146,7 @@ class OrderJournalTest extends KernelTestCase
 
         $this->assertSame('tid-1', $fill->getExternalId());
         $this->assertSame('USDC', $fill->getFeeCurrencyCode());
+        $this->assertTrue($fill->isBooked());
         $this->assertNull($this->fills->findOneBy(['externalId' => 'tid-2'])->getOrder());
     }
 }

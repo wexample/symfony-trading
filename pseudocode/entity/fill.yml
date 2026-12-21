@@ -35,6 +35,9 @@ items:
         default: null
       - name: dateExecuted
         type: DateTimeImmutable
+      - name: booked
+        type: bool
+        default: false
     methods:
       - type: method
         name: __construct
@@ -120,3 +123,7 @@ items:
         name: getDateExecuted
         return:
           type: DateTimeImmutable
+      - type: method
+        name: isBooked
+        return:
+          type: bool

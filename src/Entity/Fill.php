@@ -73,6 +73,14 @@ class Fill extends AbstractEntity
     #[ORM\Column(name: 'date_executed', type: Types::DATETIME_IMMUTABLE)]
     protected \DateTimeImmutable $dateExecuted;
 
+    /**
+     * Whether the engine has counted it in its books — its order's fees, or,
+     * for one placed by hand, what the account holds beyond the lots —: what
+     * keeps a fill read twice from being counted twice.
+     */
+    #[ORM\Column(type: Types::BOOLEAN)]
+    protected bool $booked = false;
+
     public function getAccount(): string
     {
         return $this->account;
@@ -131,5 +139,10 @@ class Fill extends AbstractEntity
     public function getDateExecuted(): \DateTimeImmutable
     {
         return $this->dateExecuted;
+    }
+
+    public function isBooked(): bool
+    {
+        return $this->booked;
     }
 }

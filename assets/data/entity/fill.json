@@ -203,6 +203,20 @@
                 "id": false,
                 "generated": false
             }
+        },
+        {
+            "name": "booked",
+            "type": "bool",
+            "default": false,
+            "orm": {
+                "kind": "field",
+                "column": "booked",
+                "type": "boolean",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false
+            }
         }
     ],
     "methods": [
@@ -354,6 +368,13 @@
             "return": {
                 "type": "DateTimeImmutable"
             }
+        },
+        {
+            "type": "method",
+            "name": "isBooked",
+            "return": {
+                "type": "bool"
+            }
         }
     ],
     "orm": {
@@ -496,6 +517,15 @@
                 "kind": "field",
                 "column": "date_executed",
                 "type": "datetime_immutable",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false
+            },
+            "booked": {
+                "kind": "field",
+                "column": "booked",
+                "type": "boolean",
                 "nullable": false,
                 "unique": false,
                 "id": false,
