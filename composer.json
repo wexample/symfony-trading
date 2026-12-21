@@ -30,7 +30,9 @@
     "symfony/uid": ">=6.2"
   },
   "require-dev": {
-    "phpunit/phpunit": "^13"
+    "phpunit/phpunit": "^13",
+    "symfony/monolog-bundle": "^3.10",
+    "wexample/symfony-testing": ">=6.0.0"
   },
   "repositories": [
     {

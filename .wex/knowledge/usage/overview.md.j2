@@ -50,6 +50,34 @@ A chart draws a few thousand candles well; a span of 1 h bars over years is ten 
 
 Picked as the best among many, a Sharpe ratio reads higher than its strategy deserves: chance alone gives the best of a hundred trials a fine one. `SharpeHelper::deflated($sharpe, $count, $skewness, $kurtosis, $sharpes)` gives the probability, 0 to 1, that the true Sharpe exceeds what chance would give the best of `$sharpes`, the trials it was picked among, itself included (Bailey & López de Prado, 2014). The ratios are per bar, not annualized; `$count` is how many returns measured it, `$skewness` and `$kurtosis` (3 for a normal law) how far they stray from one. `SharpeHelper::probabilistic()` measures against a benchmark given, `expectedMaximum()` gives that benchmark, `normalCdf()` and `normalQuantile()` the normal law both ways.
 
+## The order journal
+
+What an application asks of an account's engine, and what the engine did about it: three tables, declared here and written by two processes that never write the same row.
+
+| Entity | Table | Who writes it |
+|---|---|---|
+| `OrderIntent` | `trading_order_intent` | Whoever decides inserts it; the engine alone says how it ended |
+| `Order` | `trading_order` | The engine alone |
+| `Fill` | `trading_fill` | The engine alone |
+
+An application decides, it does not act: it inserts an intent about one lot and leaves the lot, the orders and the broker alone.
+
+```php
+$entityManager->persist(OrderIntent::open($account, $lotId, 'manager'));
+$entityManager->persist(OrderIntent::close($account, $lotId, 'manager'));
+$entityManager->persist(OrderIntent::rest($account, $lotId, stop: '95.5', target: null, source: 'runner'));
+```
+
+`$account` and `$lotId` are the application's own names — the account an engine runs for, the lot it keeps —: the package knows neither. An intent is written `pending` and never changed by who wrote it; `OrderIntentRepository::hasPending($lotId, OrderIntentAction::CLOSE)` says what was already asked and not answered yet.
+
+The engine — `wexample-trading`, a Python process by account — reads the intents waiting, sends what they take, and ends each: `done`, `refused` with why, or `superseded` by a later one about the same lot (`OrderIntentStatus`).
+
+An `Order` is one order sent to the broker, written before it is sent under a name of its own (`clientOrderId`) the broker keeps it by: `sent` until the broker's answer is known, then `open`, `filled`, `cancelled`, `refused` or `lost` (`OrderJournalStatus`), for what its lot needed of it (`OrderPurpose`: `entry`, `exit`, `stop`, `target`). A `Fill` is one execution on the account, whoever placed its order: one of an order of the journal says which, one without was placed by hand at the broker.
+
+`OrderRepository::findOfSubject($lotId)` and `FillRepository::findOfOrder($order)` read what was sent for a lot and what filled it.
+
+The three are exported with their table and columns (`assets/data/entity/order_intent.json`, `order.json`, `fill.json`): the Python entities are generated from them. `tests/Integration/EntityExportTest.php` fails when a mapping changed without exporting again; run it with `WEX_EXPORT_ENTITIES=1` to write the exports in place.
+
 ## Front artifacts
 
 `assets/Entity/*.ts`, `assets/Repository/*.ts` and `assets/Common/generated*.ts` are generated, never edited: after a change to an entity, regenerate them from an app as `symfony-api`'s `usage/entity-export-pipeline` says, pointing the paths at this package, and delete the foreign `.yml` the pseudocode command adds before the json export. An app adds `generatedRepositories` and `generatedEntitySchemas` to its api client.

@@ -1,0 +1,199 @@
+items:
+  - name: Order
+    type: class
+    description: "An order an account's engine sent to its broker: the journal. Written before\nit is sent, under a name of its own (`clientOrderId`) the broker keeps it\nby — so that whatever became of the answer, a restart included, the order\nis read back there rather than sent again.\nWritten by the engine alone, read here: an application shows what was sent\nfor a lot (`subject`), by which intent, and how the broker ended it.\nA resting order moved is another order, replacing the one named by\n`replacedClientOrderId`.\nExported with its table and columns (assets/data/entity/order.json):\nwexample-trading writes it through the entity it generates from it."
+    properties:
+      - name: id
+        type: Symfony\Component\Uid\Uuid
+      - name: account
+        type: string
+      - name: intent
+        type: OrderIntent
+        nullable: true
+        default: null
+      - name: subject
+        type: string
+        nullable: true
+        default: null
+      - name: purpose
+        type: string
+      - name: symbol
+        type: string
+      - name: side
+        type: string
+      - name: type
+        type: string
+      - name: quantity
+        type: string
+      - name: triggerPrice
+        type: string
+        nullable: true
+        default: null
+      - name: reduceOnly
+        type: bool
+        default: false
+      - name: positionSide
+        type: string
+        nullable: true
+        default: null
+      - name: clientOrderId
+        type: string
+      - name: externalId
+        type: string
+        nullable: true
+        default: null
+      - name: replacedClientOrderId
+        type: string
+        nullable: true
+        default: null
+      - name: status
+        type: string
+      - name: filledQuantity
+        type: string
+        default: '0'
+      - name: averagePrice
+        type: string
+        nullable: true
+        default: null
+      - name: fees
+        type: string
+        default: '0'
+      - name: reason
+        type: string
+        nullable: true
+        default: null
+      - name: dateCreated
+        type: DateTimeImmutable
+      - name: dateExpires
+        type: DateTimeImmutable
+        nullable: true
+        default: null
+      - name: dateClosed
+        type: DateTimeImmutable
+        nullable: true
+        default: null
+    methods:
+      - type: method
+        name: __construct
+      - type: method
+        name: buildEntityPath
+        parameters:
+          - type: string
+            name: className
+        return:
+          type: string
+      - type: method
+        name: getEntityKeyName
+        return:
+          type: string
+      - type: method
+        name: getEntityShortName
+        return:
+          type: string
+      - type: method
+        name: getId
+        return:
+          type: Symfony\Component\Uid\Uuid
+      - type: method
+        name: setId
+        parameters:
+          - type: Symfony\Component\Uid\Uuid
+            name: id
+        return:
+          type: void
+      - type: method
+        name: getTableizedName
+        return:
+          type: string
+      - type: method
+        name: getCamelName
+        return:
+          type: string
+      - type: method
+        name: getAccount
+        return:
+          type: string
+      - type: method
+        name: getIntent
+        return:
+          type: OrderIntent
+      - type: method
+        name: getSubject
+        return:
+          type: string
+      - type: method
+        name: getPurpose
+        return:
+          type: OrderPurpose
+      - type: method
+        name: getSymbol
+        return:
+          type: string
+      - type: method
+        name: getSide
+        return:
+          type: string
+      - type: method
+        name: getType
+        return:
+          type: string
+      - type: method
+        name: getQuantity
+        return:
+          type: string
+      - type: method
+        name: getTriggerPrice
+        return:
+          type: string
+      - type: method
+        name: isReduceOnly
+        return:
+          type: bool
+      - type: method
+        name: getPositionSide
+        return:
+          type: string
+      - type: method
+        name: getClientOrderId
+        return:
+          type: string
+      - type: method
+        name: getExternalId
+        return:
+          type: string
+      - type: method
+        name: getReplacedClientOrderId
+        return:
+          type: string
+      - type: method
+        name: getStatus
+        return:
+          type: OrderJournalStatus
+      - type: method
+        name: getFilledQuantity
+        return:
+          type: string
+      - type: method
+        name: getAveragePrice
+        return:
+          type: string
+      - type: method
+        name: getFees
+        return:
+          type: string
+      - type: method
+        name: getReason
+        return:
+          type: string
+      - type: method
+        name: getDateCreated
+        return:
+          type: DateTimeImmutable
+      - type: method
+        name: getDateExpires
+        return:
+          type: DateTimeImmutable
+      - type: method
+        name: getDateClosed
+        return:
+          type: DateTimeImmutable

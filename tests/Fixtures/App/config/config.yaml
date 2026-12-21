@@ -1,0 +1,10 @@
+services:
+  _defaults:
+    public: true
+
+  test.order_intents:
+    alias: Wexample\SymfonyTrading\Repository\OrderIntentRepository
+  test.orders:
+    alias: Wexample\SymfonyTrading\Repository\OrderRepository
+  test.fills:
+    alias: Wexample\SymfonyTrading\Repository\FillRepository

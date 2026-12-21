@@ -1,0 +1,170 @@
+items:
+  - name: OrderIntent
+    type: class
+    description: "What is asked of an account's engine about one lot: open it, close it, rest\nthe prices it is to close at at the broker. Whoever decides — a page, a\nstrategy — writes one and nothing else: it never touches the lot, an order\nor the broker. The account's engine, the only one acting on that account,\nreads the intents waiting and says how each ended.\nAn intent is inserted, never changed by who wrote it: two deciders asking at\nthe same moment write two rows, and neither undoes what the engine wrote in\nbetween.\n`account` and `subject` are the application's own names — the account an\nengine runs for, the lot it keeps —: this package knows neither.\nExported with its table and columns (assets/data/entity/order_intent.json):\nwexample-trading reads and writes it through the entity it generates from\nit."
+    properties:
+      - name: id
+        type: Symfony\Component\Uid\Uuid
+      - name: account
+        type: string
+      - name: subject
+        type: string
+      - name: action
+        type: string
+      - name: parameters
+        type: array
+        description: scalar|null>
+        default: {  }
+      - name: source
+        type: string
+        nullable: true
+        default: null
+      - name: status
+        type: string
+        default: null
+      - name: reason
+        type: string
+        nullable: true
+        default: null
+      - name: dateCreated
+        type: DateTimeImmutable
+      - name: dateClosed
+        type: DateTimeImmutable
+        nullable: true
+        default: null
+    methods:
+      - type: method
+        name: buildEntityPath
+        parameters:
+          - type: string
+            name: className
+        return:
+          type: string
+      - type: method
+        name: getEntityKeyName
+        return:
+          type: string
+      - type: method
+        name: getEntityShortName
+        return:
+          type: string
+      - type: method
+        name: getId
+        return:
+          type: Symfony\Component\Uid\Uuid
+      - type: method
+        name: setId
+        parameters:
+          - type: Symfony\Component\Uid\Uuid
+            name: id
+        return:
+          type: void
+      - type: method
+        name: getTableizedName
+        return:
+          type: string
+      - type: method
+        name: getCamelName
+        return:
+          type: string
+      - type: method
+        name: __construct
+        description: ''
+        parameters:
+          - type: string
+            name: account
+          - type: string
+            name: subject
+          - type: OrderIntentAction
+            name: action
+          - type: array
+            name: parameters
+            default: {  }
+          - type: string
+            name: source
+            optional: true
+            default: null
+      - type: method
+        name: open
+        description: 'The lot opened, at the market.'
+        parameters:
+          - type: string
+            name: account
+          - type: string
+            name: subject
+          - type: string
+            name: source
+            optional: true
+            default: null
+        return:
+          type: self
+      - type: method
+        name: close
+        description: 'The lot closed, at the market.'
+        parameters:
+          - type: string
+            name: account
+          - type: string
+            name: subject
+          - type: string
+            name: source
+            optional: true
+            default: null
+        return:
+          type: self
+      - type: method
+        name: rest
+        description: "The prices the lot is to close at at the broker, both said each time:\none left null rests no more."
+        parameters:
+          - type: string
+            name: account
+          - type: string
+            name: subject
+          - type: string
+            name: stop
+          - type: string
+            name: target
+          - type: string
+            name: source
+            optional: true
+            default: null
+        return:
+          type: self
+      - type: method
+        name: getAccount
+        return:
+          type: string
+      - type: method
+        name: getSubject
+        return:
+          type: string
+      - type: method
+        name: getAction
+        return:
+          type: OrderIntentAction
+      - type: method
+        name: getParameters
+        description: ''
+        return:
+          type: array
+          description: scalar|null>
+      - type: method
+        name: getSource
+        return:
+          type: string
+      - type: method
+        name: getStatus
+        return:
+          type: OrderIntentStatus
+      - type: method
+        name: getReason
+        return:
+          type: string
+      - type: method
+        name: getDateCreated
+        return:
+          type: DateTimeImmutable
+      - type: method
+        name: getDateClosed
+        return:
+          type: DateTimeImmutable
