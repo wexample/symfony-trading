@@ -58,6 +58,7 @@ final class MarketAssetClassCommand extends Command
             $market = $markets[$symbol] ?? null;
             if (null === $market) {
                 $output->writeln(sprintf('%s: not listed at the broker, passed.', $symbol));
+
                 continue;
             }
             $before = $market->getAssetClass()?->value ?? self::NONE;
