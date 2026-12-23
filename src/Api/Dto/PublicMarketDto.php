@@ -19,6 +19,9 @@ class PublicMarketDto extends AbstractEntityDto
 
     public string $kind;
 
+    /** What its asset is (`AssetClass`), none until the application says. */
+    public ?string $assetClass;
+
     public ?string $minNotional;
 
     public ?int $maxLeverage;
@@ -39,6 +42,7 @@ class PublicMarketDto extends AbstractEntityDto
         $dto->baseAsset = $entity->getBaseAsset();
         $dto->quoteAsset = $entity->getQuoteAsset();
         $dto->kind = $entity->getKind()->value;
+        $dto->assetClass = $entity->getAssetClass()?->value;
         $dto->minNotional = $entity->getMinNotional();
         $dto->maxLeverage = $entity->getMaxLeverage();
         $dto->listed = $entity->isListed();

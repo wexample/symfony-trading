@@ -1,7 +1,7 @@
 items:
   - name: Market
     type: class
-    description: "A market a broker lists, as it lists it (symfony-remote-market-broker's\n`ListedMarket`), kept by the catalog (`MarketCatalog`): its symbol is the\nbroker's own — `BTC`, `xyz:GOLD` at Hyperliquid, `BTC-USDT-SWAP` at OKX —,\nwhat an order names. One the broker no longer lists stays, `listed` false:\nwhat was traded on it still leads to it.\nIts assets are words, not currencies: `GOLD` or `AAPL` is no money\n(symfony-money's `Currency`)."
+    description: "A market a broker lists, as it lists it (symfony-remote-market-broker's\n`ListedMarket`), kept by the catalog (`MarketCatalog`): its symbol is the\nbroker's own — `BTC`, `xyz:GOLD` at Hyperliquid, `BTC-USDT-SWAP` at OKX —,\nwhat an order names. One the broker no longer lists stays, `listed` false:\nwhat was traded on it still leads to it.\nIts assets are words, not currencies: `GOLD` or `AAPL` is no money\n(symfony-money's `Currency`).\nWhat its asset is (`assetClass`: crypto, a share, a commodity…) no broker\nsays alike, nor at all for some: the application's to set, none until it\ndoes; listed again, it keeps it."
     properties:
       - name: id
         type: Symfony\Component\Uid\Uuid
@@ -15,6 +15,10 @@ items:
         type: string
       - name: kind
         type: MarketKind
+      - name: assetClass
+        type: AssetClass
+        nullable: true
+        default: null
       - name: minNotional
         type: string
         nullable: true
@@ -111,6 +115,17 @@ items:
         name: getKind
         return:
           type: MarketKind
+      - type: method
+        name: getAssetClass
+        return:
+          type: AssetClass
+      - type: method
+        name: setAssetClass
+        parameters:
+          - type: AssetClass
+            name: assetClass
+        return:
+          type: void
       - type: method
         name: getMinNotional
         return:

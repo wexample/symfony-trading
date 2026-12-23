@@ -7,6 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Wexample\Pseudocode\Attribute\PseudocodeExport;
 use Wexample\SymfonyHelpers\Entity\AbstractEntity;
 use Wexample\SymfonyRemoteMarketBroker\Enum\MarketKind;
+use Wexample\SymfonyTrading\Enum\AssetClass;
 use Wexample\SymfonyTrading\Repository\MarketRepository;
 
 /**
@@ -18,6 +19,10 @@ use Wexample\SymfonyTrading\Repository\MarketRepository;
  *
  * Its assets are words, not currencies: `GOLD` or `AAPL` is no money
  * (symfony-money's `Currency`).
+ *
+ * What its asset is (`assetClass`: crypto, a share, a commodity…) no broker
+ * says alike, nor at all for some: the application's to set, none until it
+ * does; listed again, it keeps it.
  */
 #[ORM\Entity(repositoryClass: MarketRepository::class)]
 #[ORM\Table(name: 'market')]
@@ -40,6 +45,9 @@ class Market extends AbstractEntity
 
     #[ORM\Column(length: 16, enumType: MarketKind::class)]
     protected MarketKind $kind;
+
+    #[ORM\Column(length: 16, nullable: true, enumType: AssetClass::class)]
+    protected ?AssetClass $assetClass = null;
 
     /** The smallest order it takes, in the quote asset. */
     #[ORM\Column(type: Types::DECIMAL, precision: 30, scale: 10, nullable: true)]
@@ -104,6 +112,16 @@ class Market extends AbstractEntity
     public function getKind(): MarketKind
     {
         return $this->kind;
+    }
+
+    public function getAssetClass(): ?AssetClass
+    {
+        return $this->assetClass;
+    }
+
+    public function setAssetClass(?AssetClass $assetClass): void
+    {
+        $this->assetClass = $assetClass;
     }
 
     public function getMinNotional(): ?string
