@@ -21,8 +21,9 @@ use Wexample\SymfonyTrading\Repository\MarketRepository;
  * (symfony-money's `Currency`).
  *
  * What its asset is (`assetClass`: crypto, a share, a commodity…) no broker
- * says alike, nor at all for some: the application's to set, none until it
- * does; listed again, it keeps it.
+ * says alike, nor at all for some: told by the application's classifier as
+ * the catalog lists it (`MarketAssetClassifierInterface`), set by hand over
+ * it; listed again, it keeps it.
  *
  * The market whose long history stands for it (`reference`): a perpetual
  * a broker lists since a few months — gold on Hyperliquid — read on the

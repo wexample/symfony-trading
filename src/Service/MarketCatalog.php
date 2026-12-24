@@ -4,8 +4,10 @@ namespace Wexample\SymfonyTrading\Service;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
+use Wexample\SymfonyRemoteMarketBroker\Class\ListedMarket;
 use Wexample\SymfonyRemoteMarketBroker\Interface\MarketListReaderInterface;
 use Wexample\SymfonyTrading\Entity\Market;
+use Wexample\SymfonyTrading\Interface\MarketAssetClassifierInterface;
 use Wexample\SymfonyTrading\Interface\MarketCatalogSourceInterface;
 use Wexample\SymfonyTrading\Repository\MarketRepository;
 
@@ -14,6 +16,10 @@ use Wexample\SymfonyTrading\Repository\MarketRepository;
  * kept as each lists them (`Market`): one new created, one changed updated,
  * one no longer listed marked so. A broker out of reach is said and passed:
  * its markets stay as they were. Without a source, nothing is read.
+ *
+ * Each one of no asset class yet given the one the application's classifier
+ * tells (`MarketAssetClassifierInterface`) — one no longer listed too, from
+ * what is kept of it —; one set already — by hand — kept.
  */
 final readonly class MarketCatalog
 {
@@ -22,6 +28,7 @@ final readonly class MarketCatalog
         private EntityManagerInterface $entityManager,
         private LoggerInterface $logger,
         private ?MarketCatalogSourceInterface $source = null,
+        private ?MarketAssetClassifierInterface $classifier = null,
     ) {
     }
 
@@ -42,15 +49,24 @@ final readonly class MarketCatalog
                 foreach ($broker->readMarkets() as $listing) {
                     $market = $known[$listing->symbol] ?? new Market($name, $listing->symbol);
                     $market->list($listing->baseAsset, $listing->quoteAsset, $listing->kind, $listing->minNotional, $listing->maxLeverage);
+                    if (null === $market->getAssetClass()) {
+                        $market->setAssetClass($this->classifier?->classify($name, $listing));
+                    }
                     $this->entityManager->persist($market);
                     $listed[$listing->symbol] = true;
                 }
 
                 $delisted = 0;
                 foreach ($known as $symbol => $market) {
-                    if (! isset($listed[$symbol]) && $market->isListed()) {
+                    if (isset($listed[$symbol])) {
+                        continue;
+                    }
+                    if ($market->isListed()) {
                         $market->delist();
                         ++$delisted;
+                    }
+                    if (null === $market->getAssetClass()) {
+                        $market->setAssetClass($this->classifier?->classify($name, new ListedMarket($symbol, $market->getBaseAsset(), $market->getQuoteAsset(), $market->getKind())));
                     }
                 }
 

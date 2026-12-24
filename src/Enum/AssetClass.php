@@ -23,4 +23,7 @@ enum AssetClass: string
 
     /** A currency against another. */
     case FOREX = 'forex';
+
+    /** An interest rate — a government bond's yield over two, ten, thirty years. */
+    case RATE = 'rate';
 }
