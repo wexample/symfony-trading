@@ -1,7 +1,7 @@
 {
     "name": "market",
     "type": "class",
-    "description": "A market a broker lists, as it lists it (symfony-remote-market-broker's\n`ListedMarket`), kept by the catalog (`MarketCatalog`): its symbol is the\nbroker's own — `BTC`, `xyz:GOLD` at Hyperliquid, `BTC-USDT-SWAP` at OKX —,\nwhat an order names. One the broker no longer lists stays, `listed` false:\nwhat was traded on it still leads to it.\nIts assets are words, not currencies: `GOLD` or `AAPL` is no money\n(symfony-money's `Currency`).\nWhat its asset is (`assetClass`: crypto, a share, a commodity…) no broker\nsays alike, nor at all for some: the application's to set, none until it\ndoes; listed again, it keeps it.",
+    "description": "A market a broker lists, as it lists it (symfony-remote-market-broker's\n`ListedMarket`), kept by the catalog (`MarketCatalog`): its symbol is the\nbroker's own — `BTC`, `xyz:GOLD` at Hyperliquid, `BTC-USDT-SWAP` at OKX —,\nwhat an order names. One the broker no longer lists stays, `listed` false:\nwhat was traded on it still leads to it.\nIts assets are words, not currencies: `GOLD` or `AAPL` is no money\n(symfony-money's `Currency`).\nWhat its asset is (`assetClass`: crypto, a share, a commodity…) no broker\nsays alike, nor at all for some: the application's to set, none until it\ndoes; listed again, it keeps it.\nThe market whose long history stands for it (`reference`): a perpetual\na broker lists since a few months — gold on Hyperliquid — read on the\nfuture it follows for years, with its own hours and jumps. The\napplication's to set too.",
     "properties": [
         {
             "name": "id",
@@ -30,6 +30,12 @@
         {
             "name": "assetClass",
             "type": "AssetClass",
+            "nullable": true,
+            "default": null
+        },
+        {
+            "name": "reference",
+            "type": "Market",
             "nullable": true,
             "default": null
         },
@@ -218,6 +224,26 @@
                 {
                     "type": "AssetClass",
                     "name": "assetClass"
+                }
+            ],
+            "return": {
+                "type": "void"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getReference",
+            "return": {
+                "type": "Market"
+            }
+        },
+        {
+            "type": "method",
+            "name": "setReference",
+            "parameters": [
+                {
+                    "type": "Market",
+                    "name": "reference"
                 }
             ],
             "return": {

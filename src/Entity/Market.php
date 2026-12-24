@@ -23,6 +23,11 @@ use Wexample\SymfonyTrading\Repository\MarketRepository;
  * What its asset is (`assetClass`: crypto, a share, a commodity…) no broker
  * says alike, nor at all for some: the application's to set, none until it
  * does; listed again, it keeps it.
+ *
+ * The market whose long history stands for it (`reference`): a perpetual
+ * a broker lists since a few months — gold on Hyperliquid — read on the
+ * future it follows for years, with its own hours and jumps. The
+ * application's to set too.
  */
 #[ORM\Entity(repositoryClass: MarketRepository::class)]
 #[ORM\Table(name: 'market')]
@@ -48,6 +53,10 @@ class Market extends AbstractEntity
 
     #[ORM\Column(length: 16, nullable: true, enumType: AssetClass::class)]
     protected ?AssetClass $assetClass = null;
+
+    #[ORM\ManyToOne(targetEntity: self::class)]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    protected ?Market $reference = null;
 
     /** The smallest order it takes, in the quote asset. */
     #[ORM\Column(type: Types::DECIMAL, precision: 30, scale: 10, nullable: true)]
@@ -122,6 +131,16 @@ class Market extends AbstractEntity
     public function setAssetClass(?AssetClass $assetClass): void
     {
         $this->assetClass = $assetClass;
+    }
+
+    public function getReference(): ?Market
+    {
+        return $this->reference;
+    }
+
+    public function setReference(?Market $reference): void
+    {
+        $this->reference = $reference;
     }
 
     public function getMinNotional(): ?string
