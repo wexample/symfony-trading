@@ -39,7 +39,7 @@ class MarketController extends AbstractApiController
     #[PageQueryOption]
     #[LengthQueryOption]
     #[SearchQueryOption]
-    #[SortQueryOption(allowed: ['symbol', 'broker', 'kind', 'assetClass', 'baseAsset', 'quoteAsset', 'maxLeverage', 'listed', 'dateUpdated'], default: 'symbol', tieBreaker: 'id', emptyLast: true)]
+    #[SortQueryOption(allowed: ['symbol', 'broker', 'kind', 'assetClass', 'exchange', 'baseAsset', 'quoteAsset', 'maxLeverage', 'listed', 'dateUpdated'], default: 'symbol', tieBreaker: 'id', emptyLast: true)]
     #[CustomQueryOption(key: 'broker', constraint: new Type(type: VariableHelper::VARIABLE_TYPE_STRING))]
     #[CustomQueryOption(key: 'kind', constraint: new Type(type: VariableHelper::VARIABLE_TYPE_STRING))]
     #[CustomQueryOption(key: 'assetClass', constraint: new Type(type: VariableHelper::VARIABLE_TYPE_STRING))]

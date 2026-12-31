@@ -22,6 +22,9 @@ class PublicMarketDto extends AbstractEntityDto
     /** What its asset is (`AssetClass`), none until the application says. */
     public ?string $assetClass;
 
+    /** Where the share behind it is quoted (`StockExchange`), none until the application says. */
+    public ?string $exchange;
+
     public ?string $minNotional;
 
     public ?int $maxLeverage;
@@ -43,6 +46,7 @@ class PublicMarketDto extends AbstractEntityDto
         $dto->quoteAsset = $entity->getQuoteAsset();
         $dto->kind = $entity->getKind()->value;
         $dto->assetClass = $entity->getAssetClass()?->value;
+        $dto->exchange = $entity->getExchange()?->value;
         $dto->minNotional = $entity->getMinNotional();
         $dto->maxLeverage = $entity->getMaxLeverage();
         $dto->listed = $entity->isListed();

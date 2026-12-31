@@ -7,6 +7,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Wexample\Pseudocode\Attribute\PseudocodeExport;
 use Wexample\SymfonyHelpers\Entity\AbstractEntity;
 use Wexample\SymfonyRemoteMarketBroker\Enum\MarketKind;
+use Wexample\SymfonyRemoteMarketBroker\Enum\StockExchange;
 use Wexample\SymfonyTrading\Enum\AssetClass;
 use Wexample\SymfonyTrading\Repository\MarketRepository;
 
@@ -24,6 +25,11 @@ use Wexample\SymfonyTrading\Repository\MarketRepository;
  * says alike, nor at all for some: told by the application's classifier as
  * the catalog lists it (`MarketAssetClassifierInterface`), set by hand over
  * it; listed again, it keeps it.
+ *
+ * Where a share, or those of an index, are quoted (`exchange`): the days and
+ * the hours it really trades, while its broker trades it around the clock.
+ * The application's to tell, as few brokers do; one of none is read as New
+ * York's.
  *
  * The market whose long history stands for it (`reference`): a perpetual
  * a broker lists since a few months — gold on Hyperliquid — read on the
@@ -54,6 +60,9 @@ class Market extends AbstractEntity
 
     #[ORM\Column(length: 16, nullable: true, enumType: AssetClass::class)]
     protected ?AssetClass $assetClass = null;
+
+    #[ORM\Column(length: 4, nullable: true, enumType: StockExchange::class)]
+    protected ?StockExchange $exchange = null;
 
     #[ORM\ManyToOne(targetEntity: self::class)]
     #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
@@ -132,6 +141,16 @@ class Market extends AbstractEntity
     public function setAssetClass(?AssetClass $assetClass): void
     {
         $this->assetClass = $assetClass;
+    }
+
+    public function getExchange(): ?StockExchange
+    {
+        return $this->exchange;
+    }
+
+    public function setExchange(?StockExchange $exchange): void
+    {
+        $this->exchange = $exchange;
     }
 
     public function getReference(): ?Market
