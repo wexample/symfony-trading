@@ -13,7 +13,8 @@ use Wexample\SymfonyTrading\Repository\FillRepository;
  * (symfony-remote-market-broker's `AccountFill`), kept by the account's
  * engine: every one of them, whoever placed its order. One of an order of the
  * journal says which (`order`); one without is the account's owner's, by hand
- * at the broker — what the account holds beyond what the engine sent.
+ * at the broker — what the account holds beyond what the engine sent —, or the
+ * broker's own, closing what was held as it settled the market (`settlement`).
  *
  * `externalId` is the broker's own: a fill read twice is written once.
  *
@@ -81,6 +82,14 @@ class Fill extends AbstractEntity
     #[ORM\Column(type: Types::BOOLEAN)]
     protected bool $booked = false;
 
+    /**
+     * Whether the broker closed the position itself, settling the whole market
+     * — a share that splits, a contract that ends —: no order asked for it, and
+     * every lot held there is closed by it.
+     */
+    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
+    protected bool $settlement = false;
+
     public function getAccount(): string
     {
         return $this->account;
@@ -144,5 +153,10 @@ class Fill extends AbstractEntity
     public function isBooked(): bool
     {
         return $this->booked;
+    }
+
+    public function isSettlement(): bool
+    {
+        return $this->settlement;
     }
 }
