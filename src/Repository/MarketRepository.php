@@ -3,6 +3,7 @@
 namespace Wexample\SymfonyTrading\Repository;
 
 use Wexample\SymfonyHelpers\Repository\AbstractRepository;
+use Wexample\SymfonyRemoteMarketBroker\Enum\StockExchange;
 use Wexample\SymfonyTrading\Entity\Market;
 use Wexample\SymfonyTrading\Entity\Traits\Manipulator\MarketManipulatorTrait;
 
@@ -60,5 +61,21 @@ class MarketRepository extends AbstractRepository
                 ->getArrayResult(),
             'broker'
         );
+    }
+
+    /** @return list<StockExchange> where markets are told to be quoted, by name */
+    public function exchanges(): array
+    {
+        $exchanges = array_column(
+            $this->createQueryBuilder('market')
+                ->select('DISTINCT market.exchange AS exchange')
+                ->where('market.exchange IS NOT NULL')
+                ->getQuery()
+                ->getArrayResult(),
+            'exchange'
+        );
+        usort($exchanges, static fn (StockExchange $first, StockExchange $second): int => $first->name <=> $second->name);
+
+        return $exchanges;
     }
 }
